@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的線上表單</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 350px; }
+        h2 { text-align: center; margin-bottom: 20px; color: #333; }
+        .group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #666; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #0084ff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button:hover { background-color: #0068cc; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>資料提交系統</h2>
+    <form id="myPostForm">
+        <div class="group">
+            <label>姓名</label>
+            <input type="text" id="username" required>
+        </div>
+        <div class="group">
+            <label>電話</label>
+            <input type="tel" id="userphone" required>
+        </div>
+        <div class="group">
+            <label>備註</label>
+            <textarea id="usernote" rows="3"></textarea>
+        </div>
+        <button type="submit" id="btn">送出資料</button>
+    </form>
+</div>
+
+<script>
+    // 🛠️ 【關鍵替換位置】請把下面引號內換成你在「步驟 3」複製的 Google 長網址
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyEZRmbvr1pWk3yhRD9Bz5cr3KqCqaB7UayAWUblDYlZMpbEVMt0EpPoy9XX3bM0i1U/exec';
+
+    document.getElementById('myPostForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('btn');
+        btn.disabled = true;
+        btn.innerText = '傳送中...';
+
+        const sendData = {
+            name: document.getElementById('username').value,
+            phone: document.getElementById('userphone').value,
+            note: document.getElementById('usernote').value
+        };
+
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sendData)
+        })
+        .then(() => {
+            alert('成功寫入 Google 試算表！');
+            document.getElementById('myPostForm').reset();
+        })
+        .catch(error => {
+            alert('傳送失敗，請檢查網址設定！');
+            console.error(error);
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerText = '送出資料';
+        });
+    });
+</script>
+
+</body>
+</html>
